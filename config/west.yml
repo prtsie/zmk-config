@@ -7,16 +7,12 @@ manifest:
     - name: infused-kim
       url-base: https://github.com/infused-kim
   projects:
-    # - name: zmk
-    #   remote: zmkfirmware
-    #   import: app/west.yml
     - name: zmk
-      remote: infused-kim
-      revision: pr-testing/mouse_ps2_module_base
+      remote: zmkfirmware
       import: app/west.yml
-
     - name: kb_zmk_ps2_mouse_trackpoint_driver
       remote: infused-kim
-      revision: legacy-mouse-pr
+      # Проверенный коммит. Обновлять осознанно, а не вместе с main
+      revision: 8bc42856ff3fe9b5010bf601a302ea027fe5baa6
   self:
     path: config
