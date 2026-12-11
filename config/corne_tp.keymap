@@ -8,9 +8,9 @@
 #include <dt-bindings/zmk/keys.h>
 #include <dt-bindings/zmk/rgb.h>
 
-#define MOUSE_KEYS 6
-#define MOUSE_TP 7
-#define MOUSE_TP_SET 8
+#define MOUSE_KEYS 7
+#define MOUSE_TP 8
+#define MOUSE_TP_SET 9
 
 #define HAS_MOUSE_KEYS
 #define HAS_MOUSE_TP
@@ -82,13 +82,13 @@
         };
 
         symbols-right {
-            bindings = <&mo 5>;
+            bindings = <&mo 6>;
             key-positions = <20 19>;
             layers = <0>;
         };
 
         symbols-left {
-            bindings = <&mo 5>;
+            bindings = <&mo 6>;
             key-positions = <15 16>;
             layers = <0>;
         };
@@ -129,7 +129,17 @@
 &kp TAB    &kp Q  &kp W  &kp E  &kp R      &kp T               &kp Y    &kp U              &kp I      &kp O    &kp P     &kp BSPC
 &kp LSHFT  &kp A  &kp S  &kp D  &kp F      &kp G               &kp H    &kp J              &kp K      &kp L    &kp SEMI  &kp SQT
 &kp LCTRL  &kp Z  &kp X  &kp C  &kp V      &kp B               &kp N    &kp M              &kp COMMA  &kp DOT  &kp FSLH  &trans
-                         &mo 4  &kp SPACE  &mt LEFT_ALT ESC    &kp RET  &macro_to0_rgbfwd  &kp CAPS
+                         &mo 5  &kp SPACE  &mt LEFT_ALT ESC    &kp RET  &macro_to0_rgbfwd  &kp CAPS
+            >;
+        };
+
+        rainworld_layer {
+            // Копия game_layer, но H J U K -> стрелки (влево, вниз, вверх, вправо)
+            bindings = <
+&kp TAB    &kp Q  &kp W  &kp E  &kp R      &kp T               &kp Y    &kp UP    &kp I      &kp O    &kp P     &kp BSPC
+&kp LSHFT  &kp A  &kp S  &kp D  &kp F      &kp G               &kp LEFT  &kp DOWN  &kp RIGHT &kp L    &kp SEMI  &kp SQT
+&kp LCTRL  &kp Z  &kp X  &kp C  &kp V      &kp B               &kp N    &kp M              &kp COMMA  &kp DOT  &kp FSLH  &trans
+                         &mo 5  &kp SPACE  &mt LEFT_ALT ESC    &kp RET  &macro_to0_rgbfwd  &kp CAPS
             >;
         };
 
@@ -138,7 +148,7 @@
 &trans  &kp N1     &kp N2  &kp N3      &kp N4  &kp N5    &kp F1  &kp F2  &none  &none  &none  &none
 &trans  &kp N6     &kp N7  &kp N8      &kp N9  &kp N0    &none   &none   &none  &none  &none  &none
 &trans  &kp PSCRN  &none   &kp ESCAPE  &kp F5  &kp F9    &none   &none   &none  &none  &none  &none
-                           &none       &trans  &trans    &none   &trans  &none
+                           &none       &trans  &trans    &none   &trans  &tog 4
             >;
         };
 
